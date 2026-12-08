@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse every major type of cybersecurity event, plan your schedule, and track preparation checklists.">
+  <meta name="theme-color" content="#05070d">
+  <title>SENTINEL//EVENTS — Cybersecurity Event Planner</title>
+
+  <!-- Optional fonts. The site falls back to system fonts if this CDN is unavailable. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============================== Header ============================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Sentinel Events, back to top">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M16 2 28 8v8c0 7-5 12-12 14C9 28 4 23 4 16V8z" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M11 16l3.5 3.5L21.5 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>SENTINEL<span class="logo-slash">//</span>EVENTS</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#directory">Directory</a></li>
+          <li><a href="#planner">Planner</a></li>
+          <li><a href="#checklists">Checklists</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ============================== Hero ============================== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Cybersecurity event planner</p>
+        <h1 id="hero-title">Plan every <span class="glow-text">con, CTF &amp; drill</span> in one console.</h1>
+        <p class="lede">Explore every major type of security event, add the ones you're attending to your schedule,
+          and track preparation with checklists that save in your browser.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#directory">Browse event types</a>
+          <button class="btn btn-ghost" type="button" data-action="new-event">+ Add an event</button>
+        </div>
+        <dl class="stats" aria-label="Your planner at a glance">
+          <div class="stat"><dt>Event types</dt><dd id="stat-types">0</dd></div>
+          <div class="stat"><dt>Saved events</dt><dd id="stat-saved">0</dd></div>
+          <div class="stat"><dt>Upcoming</dt><dd id="stat-upcoming">0</dd></div>
+          <div class="stat"><dt>Prep complete</dt><dd id="stat-progress">0%</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============================ Directory ============================ -->
+    <section class="section" id="directory" aria-labelledby="directory-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">01 / Directory</p>
+          <h2 id="directory-title">Event directory</h2>
+          <p class="section-sub">Every major type of cybersecurity event — what it is, who it's for, and what you'll do there.</p>
+        </header>
+
+        <form class="toolbar" id="filter-form" role="search" aria-label="Filter event types">
+          <div class="field field-search">
+            <label for="search">Search</label>
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input id="search" type="search" placeholder="Try “CTF”, “executives”, “virtual”…" autocomplete="off">
+            </div>
+          </div>
+          <div class="field">
+            <label for="filter-format">Format</label>
+            <select id="filter-format">
+              <option value="all">Any format</option>
+              <option value="in-person">In-person</option>
+              <option value="virtual">Virtual</option>
+              <option value="hybrid">Hybrid</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-level">Skill level</label>
+            <select id="filter-level">
+              <option value="all">Any level</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+        </form>
+
+        <div class="chips" id="family-chips" role="group" aria-label="Filter by category"></div>
+
+        <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+        <div class="type-grid" id="type-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============================= Planner ============================= -->
+    <section class="section" id="planner" aria-labelledby="planner-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">02 / Planner</p>
+          <h2 id="planner-title">My schedule</h2>
+          <p class="section-sub">Your saved events with dates, times, and reminder notes.</p>
+        </header>
+
+        <div id="reminders" class="reminders" aria-live="polite"></div>
+
+        <div class="planner-bar">
+          <div class="segmented" role="group" aria-label="Schedule view">
+            <button type="button" class="seg-btn" data-view="list" aria-pressed="true">List</button>
+            <button type="button" class="seg-btn" data-view="month" aria-pressed="false">Month</button>
+          </div>
+          <div class="month-nav" id="month-nav" hidden>
+            <button type="button" class="icon-btn" data-action="prev-month" aria-label="Previous month">&#8249;</button>
+            <h3 class="month-label" id="month-label" aria-live="polite"></h3>
+            <button type="button" class="icon-btn" data-action="next-month" aria-label="Next month">&#8250;</button>
+            <button type="button" class="btn btn-small btn-ghost" data-action="today">Today</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-small" data-action="new-event">+ New event</button>
+        </div>
+
+        <div id="planner-list" class="planner-list"></div>
+        <div id="planner-month" class="planner-month" hidden></div>
+      </div>
+    </section>
+
+    <!-- ============================ Checklists =========================== -->
+    <section class="section" id="checklists" aria-labelledby="checklists-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">03 / Checklists</p>
+          <h2 id="checklists-title">Preparation checklists</h2>
+          <p class="section-sub">Each saved event gets a checklist tailored to its type and format. Progress saves automatically.</p>
+        </header>
+        <div id="checklist-list" class="checklist-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>SENTINEL//EVENTS · Placeholder catalog content. Your data stays in this browser (localStorage).</p>
+      <button type="button" class="btn btn-small btn-ghost" data-action="clear-all">Clear all saved data</button>
+    </div>
+  </footer>
+
+  <!-- ===================== Dialog: event type details ===================== -->
+  <dialog id="type-dialog" class="dialog" aria-labelledby="type-dialog-title">
+    <div class="dialog-inner">
+      <button type="button" class="icon-btn dialog-close" data-action="close-dialog" aria-label="Close details">&times;</button>
+      <div id="type-dialog-body"></div>
+    </div>
+  </dialog>
+
+  <!-- ===================== Dialog: add / edit event ===================== -->
+  <dialog id="event-dialog" class="dialog" aria-labelledby="event-dialog-title">
+    <form id="event-form" class="dialog-inner" novalidate>
+      <button type="button" class="icon-btn dialog-close" data-action="close-dialog" aria-label="Close form">&times;</button>
+      <p class="section-kicker" id="event-dialog-kicker">New event</p>
+      <h2 id="event-dialog-title">Add to my schedule</h2>
+      <input type="hidden" id="ev-id">
+
+      <div class="form-grid">
+        <div class="field span-2">
+          <label for="ev-title">Event name <span aria-hidden="true">*</span></label>
+          <input id="ev-title" required maxlength="120" aria-describedby="ev-title-err" placeholder="e.g. Winter CTF Qualifier">
+          <p class="field-error" id="ev-title-err" hidden>Please enter an event name.</p>
+        </div>
+        <div class="field">
+          <label for="ev-type">Event type</label>
+          <select id="ev-type"></select>
+        </div>
+        <div class="field">
+          <label for="ev-format">Format</label>
+          <select id="ev-format"></select>
+        </div>
+        <div class="field">
+          <label for="ev-date">Date <span aria-hidden="true">*</span></label>
+          <input id="ev-date" type="date" required aria-describedby="ev-date-err">
+          <p class="field-error" id="ev-date-err" hidden>Please choose a date.</p>
+        </div>
+        <div class="field">
+          <label for="ev-time">Time</label>
+          <input id="ev-time" type="time">
+        </div>
+        <div class="field span-2">
+          <label for="ev-location">Location or link</label>
+          <input id="ev-location" maxlength="200" placeholder="Venue, city, or meeting URL">
+        </div>
+        <div class="field">
+          <label for="ev-remind">Reminder</label>
+          <select id="ev-remind">
+            <option value="">No reminder</option>
+            <option value="0">On the day</option>
+            <option value="1">1 day before</option>
+            <option value="3">3 days before</option>
+            <option value="7">1 week before</option>
+            <option value="14">2 weeks before</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label for="ev-notes">Reminder notes</label>
+          <textarea id="ev-notes" rows="3" maxlength="1000" placeholder="Bring ID, team call at 9am, print exam confirmation…"></textarea>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-danger btn-small" data-action="delete-event" id="ev-delete" hidden>Delete event</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" data-action="close-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save event</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toast notifications for screen readers and sighted users -->
+  <div class="toast-region" id="toasts" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
